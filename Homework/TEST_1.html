@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>모노룸 (MONOROOM) - 미니멀 소품 &amp; 생활잡화</title>
+    <!-- 1. 초기화 -->
+    <style>
+        * {
+            margin: 0; padding: 0;
+            font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+            box-sizing: border-box;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        li { list-style: none; }
+    </style>
+    <!-- 기본 클래스 -->
+    <style>
+        .pull-left { float: left; }
+        .pull-right { float: right; }
+    </style>
+    <!-- 2. 페이지 구성 -->
+    <style>
+        body {
+            width: 960px; margin: 0 auto;
+            background: #EAE8E3;
+            color: #222222;
+        }
+
+        #page-wrapper {
+            background: #FFFFFF;
+            margin: 40px 0; padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.25);
+        }
+    </style>
+    <!-- 3. 헤더 구성 -->
+    <style>
+        #main-header {
+            padding: 40px 50px;
+            overflow: hidden;
+        }
+
+        .master-title {
+            font-size: 30px;
+            letter-spacing: 2px;
+            color: #181818;
+        }
+        .master-description {
+            font-size: 14px;
+            font-weight: 500;
+            color: #666666;
+            margin-top: 6px;
+        }
+
+        .header-status {
+            float: right;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #444444;
+        }
+        .wishlist-badge {
+            display: inline-block;
+            background: #F5F3EE;
+            border: 1px solid #DCD8D0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .wishlist-badge:hover {
+            background: #222222;
+            color: #FFFFFF;
+            border-color: #222222;
+        }
+    </style>
+    <!-- 4. 네비게이션 및 풀다운 메뉴 구성 -->
+    <style>
+        #main-navigation {
+            border-top: 1px solid #C8C8C8;
+            border-bottom: 1px solid #C8C8C8;
+            margin-bottom: 20px;
+            height: 40px;
+        }
+
+        .outer-menu-item {
+            float: left;
+            position: relative;
+            cursor: pointer;
+        }
+        .outer-menu-item:hover {
+            background: #222222;
+            color: white;
+        }
+
+        .menu-title {
+            display: block;
+            height: 38px; line-height: 28px;
+            text-align: center;
+            padding: 5px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 39px; left: 0;
+            min-width: 140px;
+            background: white;
+            box-shadow: 0 2px 6px rgba(5, 5, 5, 0.35);
+            z-index: 1000;
+            text-align: center;
+        }
+        .inner-menu-item > a {
+            display: block;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #222222;
+            white-space: nowrap;
+        }
+        .inner-menu-item > a:hover {
+            background: #222222;
+            color: white;
+        }
+    </style>
+    <!-- 5. 검색 양식 추가(내부 검색) -->
+    <style>
+        .search-bar {
+            height: 38px;
+            padding: 6px 7px;
+        }
+
+        .input-search {
+            display: block;
+            float: left;
+            background-color: #FFFFFF;
+            border: 1px solid #CCCCCC;
+            border-radius: 15px 0 0 15px;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+            width: 150px; height: 26px;
+            padding: 0 10px;
+            font-size: 12px;
+            color: #555555;
+        }
+        .input-search:focus {
+            border-color: #555555;
+            outline: 0;
+        }
+        .input-search-submit {
+            display: block;
+            float: left;
+            width: 50px; height: 26px;
+            border-radius: 0 15px 15px 0;
+            border: 1px solid #CCCCCC;
+            background: #F7F7F7;
+            color: #333333;
+            font-size: 12px;
+            margin-left: -1px;
+            cursor: pointer;
+        }
+        .input-search-submit:hover {
+            background: #222222;
+            color: #FFFFFF;
+            border-color: #222222;
+        }
+    </style>
+    <!-- 6. 본문 추가(중앙 내용) -->
+    <style>
+        /* body 태그의 너비: 960px */
+        /* #page-wrapper 태그의 padding 속성으로 내용물 너비는 920px */
+        #content { overflow: hidden; }
+
+        #main-section {
+            float: left;
+            width: 700px;
+        }
+        #main-aside {
+            float: right;
+            width: 200px;
+            padding-left: 10px;
+        }
+    </style>
+    <!-- 6. 본문 추가(필터 안내 바 & 상품 카드) -->
+    <style>
+        .filter-status-bar {
+            background: #F8F7F4;
+            border: 1px solid #E5E2DC;
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #444444;
+            overflow: hidden;
+        }
+        .btn-reset-filter {
+            float: right;
+            background: #FFFFFF;
+            border: 1px solid #CCCCCC;
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-reset-filter:hover {
+            background: #222222;
+            color: #FFFFFF;
+        }
+
+        article.product-item {
+            padding: 20px 10px 24px 10px;
+            border-bottom: 1px solid #DCDCDC;
+        }
+
+        .article-header {
+            padding-bottom: 14px;
+            overflow: hidden;
+        }
+        .product-category-tag {
+            display: inline-block;
+            font-size: 11px;
+            color: #6E6A63;
+            background: #F2EFE9;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+        }
+        .article-title {
+            font-size: 21px;
+            font-weight: 600;
+            color: #181818;
+        }
+        .article-date {
+            font-size: 13px;
+            color: #777777;
+            margin-top: 4px;
+        }
+
+        .product-main-wrap {
+            overflow: hidden;
+        }
+        .product-thumb-box {
+            float: left;
+            width: 340px;
+            height: 220px;
+            border: 1px solid #EAEAEA;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #FAF9F6;
+        }
+        .product-info-box {
+            float: right;
+            width: 320px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #3A3A3A;
+        }
+        .product-price {
+            font-size: 19px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 10px;
+        }
+        .product-spec {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #E0E0E0;
+            font-size: 12px;
+            color: #666666;
+        }
+        .product-actions {
+            margin-top: 14px;
+        }
+        .btn-wish, .btn-toggle-board {
+            padding: 7px 14px;
+            font-size: 12.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid #222222;
+            margin-right: 6px;
+        }
+        .btn-wish {
+            background: #FFFFFF;
+            color: #222222;
+        }
+        .btn-wish.wished {
+            background: #222222;
+            color: #FFFFFF;
+        }
+        .btn-toggle-board {
+            background: #F5F3EE;
+            color: #222222;
+            border-color: #D2CEC4;
+        }
+        .btn-toggle-board:hover {
+            background: #E8E4DA;
+        }
+
+        /* 상품별 리뷰 · 문의 영역 */
+        .board-panel {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            background: #FAFAFA;
+            border: 1px solid #E5E5E5;
+            border-radius: 4px;
+        }
+        .board-form {
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .board-type {
+            float: left;
+            height: 30px;
+            border: 1px solid #CCCCCC;
+            border-radius: 3px;
+            padding: 0 6px;
+            font-size: 12px;
+            margin-right: 6px;
+            background: #FFFFFF;
+        }
+        .board-author {
+            float: left;
+            width: 95px;
+            height: 30px;
+            border: 1px solid #CCCCCC;
+            border-radius: 3px;
+            padding: 0 8px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+        .board-input {
+            float: left;
+            width: 390px;
+            height: 30px;
+            border: 1px solid #CCCCCC;
+            border-radius: 3px;
+            padding: 0 8px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+        .board-submit {
+            float: left;
+            width: 70px;
+            height: 30px;
+            background: #222222;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .board-list li {
+            padding: 7px 4px;
+            border-top: 1px solid #EAEAEA;
+            font-size: 12.5px;
+            color: #333333;
+        }
+        .badge-type {
+            display: inline-block;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 2px;
+            margin-right: 6px;
+            background: #E5E2DC;
+            color: #222222;
+        }
+        .badge-type.qna {
+            background: #222222;
+            color: #FFFFFF;
+        }
+        .empty-result {
+            text-align: center;
+            padding: 60px 20px;
+            color: #777777;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+    <!-- 6. 본문 추가(사이드 메뉴) -->
+    <style>
+        .aside-list { padding: 10px 0 24px 0; }
+        .aside-list > h3 {
+            font-size: 15px;
+            font-weight: 600;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #E0E0E0;
+            margin-bottom: 8px;
+            color: #181818;
+        }
+        .aside-list li {
+            padding: 4px 0;
+        }
+        .aside-list li a {
+            margin-left: 6px;
+            font-size: 13px;
+            color: #555555;
+            display: block;
+        }
+        .aside-list li a:hover,
+        .aside-list li a.active-cat {
+            color: #111111;
+            font-weight: 600;
+        }
+    </style>
+    <!-- 7. 푸터 구성 -->
+    <style>
+        #main-footer {
+            margin-top: 20px;
+            padding: 20px 10px;
+            border-top: 1px solid #C8C8C8;
+            font-size: 12px;
+            color: #666666;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="page-wrapper">
+        <header id="main-header">
+            <hgroup class="pull-left">
+                <h1 class="master-title">MONOROOM</h1>
+                <h2 class="master-description">여백이 있는 일상을 위한 미니멀 소품 &amp; 생활잡화 스토어</h2>
+            </hgroup>
+            <div class="header-status">
+                <span class="wishlist-badge" id="filter-wishlist-btn" title="찜한 상품만 모아보기">
+                    관심 상품 ♥ <strong id="wish-count">0</strong>
+                </span>
+            </div>
+        </header>
+
+        <nav id="main-navigation">
+            <div class="pull-left">
+                <ul class="outer-menu">
+                    <li class="outer-menu-item">
+                        <span class="menu-title" data-category="전체">전체상품</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-category="전체">신상품 전체</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="전체">베스트 셀러</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title" data-category="조명·오브제">조명·오브제</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-category="조명·오브제" data-keyword="램프">단스탠드 램프</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="조명·오브제" data-keyword="화병">세라믹 화병</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="조명·오브제" data-keyword="인센스">인센스 홀더</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title" data-category="데스크·문구">데스크·문구</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-category="데스크·문구" data-keyword="트레이">원목 트레이</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="데스크·문구" data-keyword="스탠드">알루미늄 펜홀더</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="데스크·문구" data-keyword="오거나이저">데스크 오거나이저</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title" data-category="패브릭·리빙">패브릭·리빙</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-category="패브릭·리빙" data-keyword="린넨">린넨 테이블 매트</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="패브릭·리빙" data-keyword="블랭킷">코튼 블랭킷</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title" data-category="키친·테이블">키친·테이블</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-category="키친·테이블" data-keyword="머그">스톤웨어 머그</a></li>
+                            <li class="inner-menu-item"><a href="#" data-category="키친·테이블" data-keyword="드리퍼">푸어오버 드리퍼</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="pull-right">
+                <div class="search-bar">
+                    <form id="search-form">
+                        <input type="text" class="input-search" id="search-input" placeholder="상품명·키워드 검색">
+                        <input type="submit" class="input-search-submit" value="검색">
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div id="content">
+            <section id="main-section">
+                <div class="filter-status-bar">
+                    <span id="filter-status-text">현재 보기: <strong>전체 상품</strong> (총 4개)</span>
+                    <button type="button" class="btn-reset-filter" id="reset-filter-btn">필터 초기화</button>
+                </div>
+
+                <div class="empty-result" id="empty-result">
+                    조건에 일치하는 상품이 없습니다. 다른 키워드나 카테고리를 선택해 보세요.
+                </div>
+
+                <!-- 상품 1 -->
+                <article class="product-item" data-id="p1" data-category="조명·오브제" data-keywords="무광 세라믹 머쉬룸 단스탠드 램프 조명 무드등">
+                    <div class="article-header">
+                        <span class="product-category-tag">조명·오브제</span>
+                        <h1 class="article-title">무광 세라믹 머쉬룸 단스탠드 램프</h1>
+                        <p class="article-date">입고일: 2026년 11월 28일 | 무료배송</p>
+                    </div>
+                    <div class="product-main-wrap">
+                        <div class="product-thumb-box">
+                            <!-- 임시 SVG 그래픽 (추후 실제 상품 이미지로 교체 가능) -->
+                            <svg width="340" height="220" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="340" height="220" fill="#F4F1EA"/>
+                                <ellipse cx="170" cy="186" rx="68" ry="10" fill="#E3DDD1"/>
+                                <path d="M156 115 L184 115 L192 182 L148 182 Z" fill="#D8D2C5"/>
+                                <path d="M98 116 C98 66, 242 66, 242 116 Z" fill="#EAE5DA" stroke="#CFC8B8" stroke-width="1.5"/>
+                                <ellipse cx="170" cy="116" rx="72" ry="9" fill="#F9F3DF"/>
+                                <text x="170" y="34" text-anchor="middle" font-size="11" fill="#8C857B" letter-spacing="1.5">CERAMIC LAMP</text>
+                            </svg>
+                        </div>
+                        <div class="product-info-box">
+                            <p class="product-price">48,000원</p>
+                            <p>유광기를 뺀 매트한 질감의 도자기 소재로 제작된 테이블 조명입니다. 2700K 전구색 빛이 갓 아래로 은은하게 퍼져 침실과 서재에 차분한 분위기를 더해줍니다.</p>
+                            <p class="product-spec">소재: 백자 토양 무광 유약 | 크기: Ø210 × H245mm</p>
+                            <div class="product-actions">
+                                <button type="button" class="btn-wish" data-id="p1">♡ 찜하기</button>
+                                <button type="button" class="btn-toggle-board">리뷰·문의 (<span class="post-count">1</span>)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="board-panel">
+                        <form class="board-form">
+                            <select class="board-type">
+                                <option value="리뷰">리뷰</option>
+                                <option value="문의">문의</option>
+                            </select>
+                            <input type="text" class="board-author" placeholder="작성자" required>
+                            <input type="text" class="board-input" placeholder="상품 후기나 궁금한 점을 남겨주세요." required>
+                            <button type="submit" class="board-submit">등록</button>
+                        </form>
+                        <ul class="board-list">
+                            <li><span class="badge-type">리뷰</span><strong>김서연</strong> : 불을 껐을 때도 오브제처럼 예뻐서 협탁 위에 두기 딱 좋아요.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 상품 2 -->
+                <article class="product-item" data-id="p2" data-category="데스크·문구" data-keywords="월넛 원목 데스크 오거나이저 트레이 정리함 문구">
+                    <div class="article-header">
+                        <span class="product-category-tag">데스크·문구</span>
+                        <h1 class="article-title">월넛 원목 데스크 오거나이저 트레이</h1>
+                        <p class="article-date">입고일: 2026년 11월 24일 | 3만원 이상 무료배송</p>
+                    </div>
+                    <div class="product-main-wrap">
+                        <div class="product-thumb-box">
+                            <svg width="340" height="220" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="340" height="220" fill="#EFECE6"/>
+                                <rect x="65" y="128" width="210" height="34" rx="4" fill="#6E4E37"/>
+                                <rect x="73" y="122" width="194" height="10" rx="2" fill="#8A6448"/>
+                                <rect x="92" y="88" width="16" height="36" rx="2" fill="#D5CFC4"/>
+                                <rect x="115" y="76" width="10" height="48" rx="2" fill="#3B3A38"/>
+                                <circle cx="215" cy="116" r="14" fill="none" stroke="#B79E84" stroke-width="3"/>
+                                <text x="170" y="34" text-anchor="middle" font-size="11" fill="#7D7267" letter-spacing="1.5">WALNUT TRAY</text>
+                            </svg>
+                        </div>
+                        <div class="product-info-box">
+                            <p class="product-price">34,000원</p>
+                            <p>북미산 천연 호두나무 원목을 통으로 깎아 만든 데스크 정리 트레이입니다. 만년필, 명함, 안경 등 자주 쓰는 소품을 구획별로 깔끔하게 수납할 수 있습니다.</p>
+                            <p class="product-spec">소재: 북미산 월넛 천연 오일 마감 | 크기: W280 × D120 × H24mm</p>
+                            <div class="product-actions">
+                                <button type="button" class="btn-wish" data-id="p2">♡ 찜하기</button>
+                                <button type="button" class="btn-toggle-board">리뷰·문의 (<span class="post-count">1</span>)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="board-panel">
+                        <form class="board-form">
+                            <select class="board-type">
+                                <option value="리뷰">리뷰</option>
+                                <option value="문의">문의</option>
+                            </select>
+                            <input type="text" class="board-author" placeholder="작성자" required>
+                            <input type="text" class="board-input" placeholder="상품 후기나 궁금한 점을 남겨주세요." required>
+                            <button type="submit" class="board-submit">등록</button>
+                        </form>
+                        <ul class="board-list">
+                            <li><span class="badge-type qna">문의</span><strong>박지훈</strong> : 물에 닿아도 변색이 적은 편인지 궁금합니다.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 상품 3 -->
+                <article class="product-item" data-id="p3" data-category="키친·테이블" data-keywords="핸드메이드 스톤웨어 머그컵 커피잔 도자기 키친">
+                    <div class="article-header">
+                        <span class="product-category-tag">키친·테이블</span>
+                        <h1 class="article-title">핸드메이드 스톤웨어 머그 (320ml)</h1>
+                        <p class="article-date">입고일: 2026년 11월 19일 | 3만원 이상 무료배송</p>
+                    </div>
+                    <div class="product-main-wrap">
+                        <div class="product-thumb-box">
+                            <svg width="340" height="220" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="340" height="220" fill="#F2F0EC"/>
+                                <path d="M205 92 C236 92, 236 146, 205 146" fill="none" stroke="#C7BFA9" stroke-width="10" stroke-linecap="round"/>
+                                <rect x="122" y="76" width="86" height="94" rx="8" fill="#DED7C8"/>
+                                <ellipse cx="165" cy="76" rx="43" ry="7" fill="#EAE4D7"/>
+                                <rect x="122" y="152" width="86" height="18" rx="4" fill="#C4B9A3"/>
+                                <text x="170" y="34" text-anchor="middle" font-size="11" fill="#827D75" letter-spacing="1.5">STONEWARE MUG</text>
+                            </svg>
+                        </div>
+                        <div class="product-info-box">
+                            <p class="product-price">22,000원</p>
+                            <p>철분이 섞인 흙으로 구워내어 표면에 자연스러운 작은 반점이 살아있는 머그입니다. 두툼한 두께감으로 음료의 온기를 오래 유지해 줍니다.</p>
+                            <p class="product-spec">용량: 320ml | 전자레인지 및 식기세척기 사용 가능</p>
+                            <div class="product-actions">
+                                <button type="button" class="btn-wish" data-id="p3">♡ 찜하기</button>
+                                <button type="button" class="btn-toggle-board">리뷰·문의 (<span class="post-count">1</span>)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="board-panel">
+                        <form class="board-form">
+                            <select class="board-type">
+                                <option value="리뷰">리뷰</option>
+                                <option value="문의">문의</option>
+                            </select>
+                            <input type="text" class="board-author" placeholder="작성자" required>
+                            <input type="text" class="board-input" placeholder="상품 후기나 궁금한 점을 남겨주세요." required>
+                            <button type="submit" class="board-submit">등록</button>
+                        </form>
+                        <ul class="board-list">
+                            <li><span class="badge-type">리뷰</span><strong>이현우</strong> : 손잡이 그립감이 안정적이고 흙 질감이 차분해서 매일 손이 가네요.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 상품 4 -->
+                <article class="product-item" data-id="p4" data-category="패브릭·리빙" data-keywords="워시드 퓨어 린넨 테이블 매트 패브릭 식탁매트">
+                    <div class="article-header">
+                        <span class="product-category-tag">패브릭·리빙</span>
+                        <h1 class="article-title">워시드 퓨어 린넨 테이블 매트 (2P)</h1>
+                        <p class="article-date">입고일: 2026년 11월 15일 | 3만원 이상 무료배송</p>
+                    </div>
+                    <div class="product-main-wrap">
+                        <div class="product-thumb-box">
+                            <svg width="340" height="220" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="340" height="220" fill="#ECEAE4"/>
+                                <rect x="72" y="68" width="196" height="106" fill="#DDD7CA" stroke="#B8B0A0" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                <circle cx="170" cy="121" r="28" fill="#F7F5F0" stroke="#CFC9BC" stroke-width="1.5"/>
+                                <line x1="216" y1="95" x2="216" y2="147" stroke="#A69E8E" stroke-width="2.5" stroke-linecap="round"/>
+                                <text x="170" y="34" text-anchor="middle" font-size="11" fill="#7D7A72" letter-spacing="1.5">PURE LINEN MAT</text>
+                            </svg>
+                        </div>
+                        <div class="product-info-box">
+                            <p class="product-price">19,000원</p>
+                            <p>바이오 워싱 가공을 거쳐 처음부터 부드럽고 자연스러운 주름이 매력적인 100% 린넨 테이블 매트 2장 세트입니다. 세탁 후에도 수축이 적습니다.</p>
+                            <p class="product-spec">소재: 린넨 100% (오트밀 베이지) | 크기: 450 × 330mm</p>
+                            <div class="product-actions">
+                                <button type="button" class="btn-wish" data-id="p4">♡ 찜하기</button>
+                                <button type="button" class="btn-toggle-board">리뷰·문의 (<span class="post-count">1</span>)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="board-panel">
+                        <form class="board-form">
+                            <select class="board-type">
+                                <option value="리뷰">리뷰</option>
+                                <option value="문의">문의</option>
+                            </select>
+                            <input type="text" class="board-author" placeholder="작성자" required>
+                            <input type="text" class="board-input" placeholder="상품 후기나 궁금한 점을 남겨주세요." required>
+                            <button type="submit" class="board-submit">등록</button>
+                        </form>
+                        <ul class="board-list">
+                            <li><span class="badge-type">리뷰</span><strong>최유진</strong> : 식탁 분위기가 훨씬 단정해졌어요. 건조가 빨라서 실용적입니다.</li>
+                        </ul>
+                    </div>
+                </article>
+            </section>
+
+            <aside id="main-aside">
+                <div class="aside-list">
+                    <h3>카테고리</h3>
+                    <ul>
+                        <li><a href="#" class="cat-link active-cat" data-category="전체">· 전체 상품 (4)</a></li>
+                        <li><a href="#" class="cat-link" data-category="조명·오브제">· 조명·오브제 (1)</a></li>
+                        <li><a href="#" class="cat-link" data-category="데스크·문구">· 데스크·문구 (1)</a></li>
+                        <li><a href="#" class="cat-link" data-category="패브릭·리빙">· 패브릭·리빙 (1)</a></li>
+                        <li><a href="#" class="cat-link" data-category="키친·테이블">· 키친·테이블 (1)</a></li>
+                    </ul>
+                </div>
+                <div class="aside-list">
+                    <h3>최근 글 (리뷰 · 문의)</h3>
+                    <ul id="recent-posts-list">
+                        <li><a href="#p1" class="recent-link" data-target="p1">[리뷰] 불을 껐을 때도 오브제처럼...</a></li>
+                        <li><a href="#p2" class="recent-link" data-target="p2">[문의] 물에 닿아도 변색이 적은...</a></li>
+                        <li><a href="#p3" class="recent-link" data-target="p3">[리뷰] 손잡이 그립감이 안정적이고...</a></li>
+                        <li><a href="#p4" class="recent-link" data-target="p4">[리뷰] 식탁 분위기가 훨씬 단정해...</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer id="main-footer">
+            <div class="pull-left">
+                <strong>MONOROOM (모노룸)</strong> | 고객센터 1544-0000 (평일 10:00 ~ 17:00) | 서울특별시 성동구 성수이로 00길
+            </div>
+            <div class="pull-right">
+                <a href="#">이용약관</a> · <a href="#">개인정보처리방침</a> · <a href="#">배송/교환안내</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+    <script>
+        $(document).ready(function () {
+            // 1. 기존 상단 풀다운 메뉴 hover() 기능 유지
+            $('.outer-menu-item').hover(function () {
+                $(this).find('.inner-menu').show();
+            }, function () {
+                $(this).find('.inner-menu').hide();
+            });
+
+            // 2. 상태 관리 (카테고리, 검색어, 찜 목록)
+            var currentCategory = '전체';
+            var currentKeyword = '';
+            var onlyWishlist = false;
+            var wishedIds = [];
+
+            function filterProducts() {
+                var visibleCount = 0;
+
+                $('.product-item').each(function () {
+                    var $item = $(this);
+                    var id = $item.data('id');
+                    var cat = $item.data('category');
+                    var text = ($item.find('.article-title').text() + ' ' + $item.data('keywords')).toLowerCase();
+
+                    var matchCat = (currentCategory === '전체') || (cat === currentCategory);
+                    var matchKey = (currentKeyword === '') || (text.indexOf(currentKeyword.toLowerCase()) !== -1);
+                    var matchWish = (!onlyWishlist) || (wishedIds.indexOf(id) !== -1);
+
+                    if (matchCat && matchKey && matchWish) {
+                        $item.show();
+                        visibleCount++;
+                    } else {
+                        $item.hide();
+                    }
+                });
+
+                var label = onlyWishlist ? '관심 상품(찜)' : currentCategory;
+                if (currentKeyword !== '') {
+                    label += ' · 검색어 "' + currentKeyword + '"';
+                }
+                $('#filter-status-text').html('현재 보기: <strong>' + label + '</strong> (총 ' + visibleCount + '개)');
+
+                if (visibleCount === 0) {
+                    $('#empty-result').show();
+                } else {
+                    $('#empty-result').hide();
+                }
+            }
+
+            // 3. 상단 메뉴 및 사이드바 카테고리 선택
+            $('.menu-title, .inner-menu-item a, .cat-link').on('click', function (e) {
+                e.preventDefault();
+                onlyWishlist = false;
+                currentCategory = $(this).data('category') || '전체';
+                currentKeyword = $(this).data('keyword') || '';
+                $('#search-input').val(currentKeyword);
+
+                $('.cat-link').removeClass('active-cat');
+                $('.cat-link[data-category="' + currentCategory + '"]').addClass('active-cat');
+
+                filterProducts();
+            });
+
+            // 4. 검색창 폼 제출
+            $('#search-form').on('submit', function (e) {
+                e.preventDefault();
+                onlyWishlist = false;
+                currentKeyword = $.trim($('#search-input').val());
+                filterProducts();
+            });
+
+            // 5. 필터 초기화 버튼
+            $('#reset-filter-btn').on('click', function () {
+                currentCategory = '전체';
+                currentKeyword = '';
+                onlyWishlist = false;
+                $('#search-input').val('');
+                $('.cat-link').removeClass('active-cat');
+                $('.cat-link[data-category="전체"]').addClass('active-cat');
+                filterProducts();
+            });
+
+            // 6. 관심 상품 찜하기 토글 및 모아보기
+            $('.btn-wish').on('click', function () {
+                var $btn = $(this);
+                var id = $btn.data('id');
+                var idx = wishedIds.indexOf(id);
+
+                if (idx === -1) {
+                    wishedIds.push(id);
+                    $btn.addClass('wished').text('♥ 찜완료');
+                } else {
+                    wishedIds.splice(idx, 1);
+                    $btn.removeClass('wished').text('♡ 찜하기');
+                }
+                $('#wish-count').text(wishedIds.length);
+                if (onlyWishlist) {
+                    filterProducts();
+                }
+            });
+
+            $('#filter-wishlist-btn').on('click', function () {
+                onlyWishlist = !onlyWishlist;
+                filterProducts();
+            });
+
+            // 7. 상품별 리뷰 · 문의 패널 열기/닫기 및 새 글 등록
+            $('.btn-toggle-board').on('click', function () {
+                $(this).closest('.product-item').find('.board-panel').slideToggle(150);
+            });
+
+            $('.board-form').on('submit', function (e) {
+                e.preventDefault();
+                var $form = $(this);
+                var $article = $form.closest('.product-item');
+                var productId = $article.data('id');
+                var type = $form.find('.board-type').val();
+                var author = $.trim($form.find('.board-author').val());
+                var content = $.trim($form.find('.board-input').val());
+
+                if (!author || !content) return;
+
+                var badgeClass = (type === '문의') ? 'badge-type qna' : 'badge-type';
+                var $newLi = $('<li></li>').html(
+                    '<span class="' + badgeClass + '">' + type + '</span><strong>' +
+                    $('<div>').text(author).html() + '</strong> : ' +
+                    $('<div>').text(content).html()
+                );
+
+                $article.find('.board-list').prepend($newLi);
+
+                // 댓글 수 업데이트
+                var $countSpan = $article.find('.post-count');
+                $countSpan.text(parseInt($countSpan.text(), 10) + 1);
+
+                // 사이드바 '최근 글' 상단에 반영
+                var shortText = content.length > 14 ? content.substring(0, 14) + '...' : content;
+                var $recentItem = $('<li><a href="#" class="recent-link" data-target="' + productId + '">[' + type + '] ' + $('<div>').text(shortText).html() + '</a></li>');
+                $('#recent-posts-list').prepend($recentItem);
+                if ($('#recent-posts-list li').length > 5) {
+                    $('#recent-posts-list li:last').remove();
+                }
+
+                $form.find('.board-author').val('');
+                $form.find('.board-input').val('');
+            });
+
+            // 8. 사이드바 '최근 글' 클릭 시 해당 상품의 리뷰·문의창 열기
+            $(document).on('click', '.recent-link', function (e) {
+                e.preventDefault();
+                var targetId = $(this).data('target');
+                var $targetArticle = $('.product-item[data-id="' + targetId + '"]');
+
+                // 필터로 숨겨져 있었다면 전체 보기로 전환
+                if ($targetArticle.is(':hidden')) {
+                    $('#reset-filter-btn').trigger('click');
+                }
+                $targetArticle.find('.board-panel').slideDown(150);
+                $('html, body').animate({
+                    scrollTop: $targetArticle.offset().top - 20
+                }, 250);
+            });
+        });
+    </script>
+</body>
+</html>
